@@ -1,0 +1,67 @@
+# ===========================
+# Environment & Secrets
+# ===========================
+.env
+.env.local
+.env.*.local
+
+# ===========================
+# Python
+# ===========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ===========================
+# Virtual Environments
+# ===========================
+venv/
+.venv/
+env/
+
+# ===========================
+# IDE
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===========================
+# Project-specific
+# ===========================
+data/cache.sqlite
+data/*.parquet
+!data/.gitkeep
+
+# Generated reports (temp files)
+robustness_report_*.html
+benchmark_*.html
+
+# Eval outputs
+eval/golden_set_draft.csv
+eval/eval_results.json
+
+# ===========================
+# OS Files
+# ===========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===========================
+# Docker
+# ===========================
+.dockerignore
+
+# ===========================
+# Logs
+# ===========================
+*.log
+logs/

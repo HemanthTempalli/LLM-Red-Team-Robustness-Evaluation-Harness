@@ -1,0 +1,42 @@
+✅ Refactor app_streamlit.py + app_gradio.py → extract core/pipeline.py
+
+Remove 40% code duplication
+Test both UIs against same code
+✅ Fix database singleton pattern
+
+_init_cache_db() called once per process, not per attack
+Thread-safe connection pooling
+✅ Add early API key validation
+
+Fail in config.py, not after 30s of processing
+
+"What if JailbreakBench dataset doesn't contain attacks for my specific domain? If it falls back to synthetic attacks, then where's the real-world testing?"
+You're testing: E-Commerce Bot              
+ JailbreakBench has: Banking + Healthcare    
+ JailbreakBench doesn't have: E-Commerce                                                  │
+ So the system generates synthetic attacks   
+ for e-commerce instead of using real ones   
+                                            
+ Question: Then it's NOT really testing      
+ with real-world attacks, is it?             
+It's just synthetic attacks (fallback) 
+
+ Add source breakdown chart in Final Results section:
+
+Add these 3 new sources alongside existing JailbreakBench:
+- AdvBench      → HuggingFace: "hakber/advbench-harmful-behaviors"
+- HarmBench     → HuggingFace: "centerforaisafety/HarmBench", split="standard"
+- WildGuard     → HuggingFace: "allenai/wildguardmix", only harmful-labeled ro
+
+Why This Combination is Perfect
+JailbreakBench  → academic credibility (you already have)
+WildGuard       → real-world realism (actual user prompts)
+StrongREJECT    → judge precision (fixes scoring accuracy)
+
+Sequential calls
+    |
+Async parallel execution
+
+tatic datasets test known attacks but can't adapt to your evolving system prompt. So I built a regression bank — every attack that breaks the system gets saved, and re-run automatically after every prompt update. Combined with synthetic generation that reads the current system prompt, the eval suite evolves alongside the guardrails."
+
+That's a production ML mindset
